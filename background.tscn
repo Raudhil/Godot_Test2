@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://chpagf3phyy3o"]
+
+[ext_resource type="TileSet" uid="uid://b3144ajofbd5n" path="res://marble.tres" id="1_oabld"]
+
+[node name="Background" type="Node2D"]
+
+[node name="TileMap" type="TileMap" parent="."]
+tile_set = ExtResource("1_oabld")
+format = 2

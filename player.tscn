@@ -1,0 +1,49 @@
+[gd_scene load_steps=8 format=3 uid="uid://bij4no7artyw6"]
+
+[ext_resource type="Script" uid="uid://bywsx0fkdnar0" path="res://player.gd" id="1_sweqy"]
+[ext_resource type="Texture2D" uid="uid://5uym6c8cjp0r" path="res://img/idle.png" id="2_2hs0m"]
+[ext_resource type="Texture2D" uid="uid://c5k5qvdi7tne8" path="res://img/walk.png" id="3_1jxqw"]
+[ext_resource type="Texture2D" uid="uid://dsvbsp7ekayau" path="res://img/walk2.png" id="4_dw050"]
+[ext_resource type="PackedScene" uid="uid://dmr0fcamx7t56" path="res://virtual_joystick_scene.tscn" id="5_b26j0"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_piucw"]
+animations = [{
+"frames": [{
+"duration": 0.1,
+"texture": ExtResource("2_2hs0m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_1jxqw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_dw050")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_1jxqw")
+}],
+"loop": true,
+"name": &"Walk",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_duvkg"]
+size = Vector2(51, 65)
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_sweqy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(31, 40)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_piucw")
+animation = &"Walk"
+frame = 1
+frame_progress = 0.36508995
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(29.5, 39.5)
+shape = SubResource("RectangleShape2D_duvkg")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Virtual Joystick" parent="CanvasLayer" instance=ExtResource("5_b26j0")]
